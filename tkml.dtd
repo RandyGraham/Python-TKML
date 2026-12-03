@@ -1,0 +1,354 @@
+<!-- ===================================================================== -->
+<!-- 1. PARAMETER ENTITIES (Element & Attribute Groupings)                 -->
+<!-- ===================================================================== -->
+
+<!ENTITY % terminal.elements
+    "Label | Button | Entry | Text | Checkbutton | Radiobutton |
+     Spinbox | Combobox | Scale | Table | OptionMenu">
+
+<!ENTITY % command.elements
+    "RowConfigure | ColumnConfigure | Heading | Column | Bind |
+     String | Int | Style | PhotoImage | Title | GetVar | Geometry">
+
+<!ENTITY % branching.elements
+    "LabelFrame | Frame | ToggleFrame | Notebook | Toplevel">
+
+<!ENTITY % any.elements
+    "%terminal.elements; | %command.elements; | %branching.elements;">
+
+<!-- Layout & Grid attributes pulled by pull_layout_attributes() & _handle_notebook() -->
+<!ENTITY % layout.attrs "
+    rowspan     CDATA #IMPLIED
+    columnspan  CDATA #IMPLIED
+    side        (left | right | top | bottom) #IMPLIED
+    sticky      CDATA #IMPLIED
+    fill        (none | x | y | both) #IMPLIED
+    expand      CDATA #IMPLIED
+    tabname     CDATA #IMPLIED
+">
+
+<!-- Core TKML & common Tkinter widget attributes -->
+<!ENTITY % common.widget.attrs "
+    id           ID    #IMPLIED
+    tooltip      CDATA #IMPLIED
+    style        CDATA #IMPLIED
+    inline_style CDATA #IMPLIED
+    width        CDATA #IMPLIED
+    height       CDATA #IMPLIED
+    padding      CDATA #IMPLIED
+    takefocus    CDATA #IMPLIED
+    cursor       CDATA #IMPLIED
+    state        CDATA #IMPLIED
+    %layout.attrs;
+">
+
+<!-- Attributes shared by text/label-bearing widgets -->
+<!ENTITY % text.attrs "
+    text         CDATA #IMPLIED
+    textvariable IDREF #IMPLIED
+    image        IDREF #IMPLIED
+    compound     (top | bottom | left | right | center | text | image | none) #IMPLIED
+    underline    CDATA #IMPLIED
+    anchor       CDATA #IMPLIED
+    justify      (left | center | right) #IMPLIED
+    wraplength   CDATA #IMPLIED
+    font         CDATA #IMPLIED
+    foreground   CDATA #IMPLIED
+    background   CDATA #IMPLIED
+">
+
+<!-- Attributes shared by interactive input widgets -->
+<!ENTITY % input.attrs "
+    command      CDATA #IMPLIED
+    variable     IDREF #IMPLIED
+    textvariable IDREF #IMPLIED
+">
+
+<!-- Attributes shared by branching containers -->
+<!ENTITY % container.attrs "
+    %common.widget.attrs;
+    layout       (V | H | Grid) 'V'
+    rowweight    CDATA #IMPLIED
+    columnweight CDATA #IMPLIED
+">
+
+<!-- ===================================================================== -->
+<!-- 2. BRANCHING ELEMENTS (Containers)                                    -->
+<!-- Note: Because XML DTDs cannot validate context-sensitive content      -->
+<!-- models based on the `layout` attribute, containers allow both direct  -->
+<!-- child elements (V/H layouts) and <Row> elements (Grid layout).        -->
+<!-- ===================================================================== -->
+
+<!ELEMENT Frame (%any.elements; | Row)*>
+<!ATTLIST Frame
+    %container.attrs;
+    borderwidth CDATA #IMPLIED
+    relief      (flat | raised | sunken | groove | ridge | solid) #IMPLIED
+>
+
+<!ELEMENT ToggleFrame (%any.elements; | Row)*>
+<!ATTLIST ToggleFrame
+    %container.attrs;
+    borderwidth CDATA #IMPLIED
+    relief      (flat | raised | sunken | groove | ridge | solid) #IMPLIED
+>
+
+<!ELEMENT LabelFrame (%any.elements; | Row)*>
+<!ATTLIST LabelFrame
+    %container.attrs;
+    text        CDATA #IMPLIED
+    labelanchor (nw | n | ne | en | e | es | se | s | sw | ws | w | wn) #IMPLIED
+    borderwidth CDATA #IMPLIED
+    relief      (flat | raised | sunken | groove | ridge | solid) #IMPLIED
+>
+
+<!ELEMENT Toplevel (%any.elements; | Row)*>
+<!ATTLIST Toplevel
+    %container.attrs;
+    background  CDATA #IMPLIED
+    borderwidth CDATA #IMPLIED
+    relief      (flat | raised | sunken | groove | ridge | solid) #IMPLIED
+>
+
+<!-- Notebook accepts commands or widget elements (each widget becomes a tab) -->
+<!ELEMENT Notebook (%command.elements; | %terminal.elements; | %branching.elements;)*>
+<!ATTLIST Notebook
+    %common.widget.attrs;
+>
+
+<!-- Grid Layout Helpers -->
+<!ELEMENT Row (%any.elements; | Empty)*>
+
+<!ELEMENT Empty EMPTY>
+<!ATTLIST Empty
+    rowspan    CDATA #IMPLIED
+    columnspan CDATA #IMPLIED
+>
+
+<!-- ===================================================================== -->
+<!-- 3. TERMINAL WIDGET ELEMENTS                                           -->
+<!-- ===================================================================== -->
+
+<!ELEMENT Label EMPTY>
+<!ATTLIST Label
+    %common.widget.attrs;
+    %text.attrs;
+    borderwidth CDATA #IMPLIED
+    relief      (flat | raised | sunken | groove | ridge | solid) #IMPLIED
+>
+
+<!ELEMENT Button EMPTY>
+<!ATTLIST Button
+    %common.widget.attrs;
+    %text.attrs;
+    command     CDATA #IMPLIED
+    default     (normal | active | disabled) #IMPLIED
+>
+
+<!ELEMENT Entry EMPTY>
+<!ATTLIST Entry
+    %common.widget.attrs;
+    textvariable    IDREF #IMPLIED
+    show            CDATA #IMPLIED
+    justify         (left | center | right) #IMPLIED
+    font            CDATA #IMPLIED
+    exportselection CDATA #IMPLIED
+    validate        (none | focus | focusin | focusout | key | all) #IMPLIED
+    validatecommand CDATA #IMPLIED
+    invalidcommand  CDATA #IMPLIED
+>
+
+<!ELEMENT Text EMPTY>
+<!ATTLIST Text
+    %common.widget.attrs;
+    font         CDATA #IMPLIED
+    foreground   CDATA #IMPLIED
+    background   CDATA #IMPLIED
+    wrap         (none | char | word) #IMPLIED
+    undo         CDATA #IMPLIED
+    maxundo      CDATA #IMPLIED
+    spacing1     CDATA #IMPLIED
+    spacing2     CDATA #IMPLIED
+    spacing3     CDATA #IMPLIED
+    borderwidth  CDATA #IMPLIED
+    relief       (flat | raised | sunken | groove | ridge | solid) #IMPLIED
+>
+
+<!ELEMENT Checkbutton EMPTY>
+<!ATTLIST Checkbutton
+    %common.widget.attrs;
+    %text.attrs;
+    command  CDATA #IMPLIED
+    variable IDREF #IMPLIED
+    onvalue  CDATA #IMPLIED
+    offvalue CDATA #IMPLIED
+>
+
+<!ELEMENT Radiobutton EMPTY>
+<!ATTLIST Radiobutton
+    %common.widget.attrs;
+    %text.attrs;
+    command  CDATA #IMPLIED
+    variable IDREF #IMPLIED
+    value    CDATA #IMPLIED
+>
+
+<!ELEMENT Spinbox EMPTY>
+<!ATTLIST Spinbox
+    %common.widget.attrs;
+    %input.attrs;
+    from         CDATA #IMPLIED
+    to           CDATA #IMPLIED
+    increment    CDATA #IMPLIED
+    values       CDATA #IMPLIED
+    format       CDATA #IMPLIED
+    wrap         CDATA #IMPLIED
+    justify      (left | center | right) #IMPLIED
+    font         CDATA #IMPLIED
+>
+
+<!ELEMENT Combobox EMPTY>
+<!ATTLIST Combobox
+    %common.widget.attrs;
+    %input.attrs;
+    values       CDATA #IMPLIED
+    postcommand  CDATA #IMPLIED
+    justify      (left | center | right) #IMPLIED
+    font         CDATA #IMPLIED
+>
+
+<!ELEMENT Scale EMPTY>
+<!ATTLIST Scale
+    %common.widget.attrs;
+    %input.attrs;
+    orient       (horizontal | vertical) #IMPLIED
+    from         CDATA #IMPLIED
+    to           CDATA #IMPLIED
+    length       CDATA #IMPLIED
+    value        CDATA #IMPLIED
+>
+
+<!ELEMENT OptionMenu EMPTY>
+<!ATTLIST OptionMenu
+    %common.widget.attrs;
+    textvariable IDREF #REQUIRED
+    options      CDATA #REQUIRED
+    command      CDATA #IMPLIED
+    direction    (above | below | left | right | flush) #IMPLIED
+>
+
+<!-- Table only allows command children (e.g., Heading, Column, Bind) -->
+<!ELEMENT Table (%command.elements;)*>
+<!ATTLIST Table
+    %common.widget.attrs;
+    columns        CDATA #IMPLIED
+    displaycolumns CDATA #IMPLIED
+    show           CDATA #IMPLIED
+    selectmode     (extended | browse | none) #IMPLIED
+>
+<!-- ===================================================================== -->
+<!-- 4. COMMAND, VARIABLE & CONFIGURATION ELEMENTS                         -->
+<!-- ===================================================================== -->
+
+<!-- Grid Configuration Commands: parent.grid_rowconfigure(int(node.text), **node.attrib) -->
+<!ELEMENT RowConfigure (#PCDATA)>
+<!ATTLIST RowConfigure
+    weight  CDATA #IMPLIED
+    minsize CDATA #IMPLIED
+    pad     CDATA #IMPLIED
+    uniform CDATA #IMPLIED
+>
+
+<!-- parent.grid_columnconfigure(int(node.text), **node.attrib) -->
+<!ELEMENT ColumnConfigure (#PCDATA)>
+<!ATTLIST ColumnConfigure
+    weight  CDATA #IMPLIED
+    minsize CDATA #IMPLIED
+    pad     CDATA #IMPLIED
+    uniform CDATA #IMPLIED
+>
+
+<!-- Table / Treeview Commands: parent.heading(node.text, **node.attrib) -->
+<!ELEMENT Heading (#PCDATA)>
+<!ATTLIST Heading
+    text    CDATA #IMPLIED
+    image   IDREF #IMPLIED
+    anchor  CDATA #IMPLIED
+    command CDATA #IMPLIED
+    sort_by (num | name | date) #IMPLIED
+>
+
+<!-- parent.column(node.text, **node.attrib) -->
+<!ELEMENT Column (#PCDATA)>
+<!ATTLIST Column
+    width    CDATA #IMPLIED
+    minwidth CDATA #IMPLIED
+    stretch  CDATA #IMPLIED
+    anchor   CDATA #IMPLIED
+>
+
+<!-- Event Binding: parent.bind(node.text, **node.attrib) -->
+<!ELEMENT Bind (#PCDATA)>
+<!ATTLIST Bind
+    command CDATA #REQUIRED
+    add     CDATA #IMPLIED
+>
+
+<!-- Tkinter Variables: master._tkml_variables[id] = tk.StringVar(**node.attrib) -->
+<!ELEMENT String EMPTY>
+<!ATTLIST String
+    id    ID    #REQUIRED
+    name  CDATA #IMPLIED
+    value CDATA #IMPLIED
+>
+
+<!-- master._tkml_variables[id] = tk.IntVar(**node.attrib) -->
+<!ELEMENT Int EMPTY>
+<!ATTLIST Int
+    id    ID    #REQUIRED
+    name  CDATA #IMPLIED
+    value CDATA #IMPLIED
+>
+
+<!-- Python Attribute Lookup: master._tkml_variables[id] = getattr(master, python) -->
+<!ELEMENT GetVar EMPTY>
+<!ATTLIST GetVar
+    id     ID    #REQUIRED
+    python CDATA #REQUIRED
+>
+
+<!-- Image Asset: master._tkml_variables[id] = tk.PhotoImage(**node.attrib) -->
+<!ELEMENT PhotoImage EMPTY>
+<!ATTLIST PhotoImage
+    id      ID    #REQUIRED
+    file    CDATA #IMPLIED
+    data    CDATA #IMPLIED
+    format  CDATA #IMPLIED
+    width   CDATA #IMPLIED
+    height  CDATA #IMPLIED
+    palette CDATA #IMPLIED
+>
+
+<!-- ttk Style Configuration: ttk.Style().configure(node.text, **node.attrib) -->
+<!ELEMENT Style (#PCDATA)>
+<!ATTLIST Style
+    font            CDATA #IMPLIED
+    foreground      CDATA #IMPLIED
+    background      CDATA #IMPLIED
+    fieldbackground CDATA #IMPLIED
+    padding         CDATA #IMPLIED
+    relief          CDATA #IMPLIED
+    borderwidth     CDATA #IMPLIED
+    anchor          CDATA #IMPLIED
+    justify         CDATA #IMPLIED
+    wraplength      CDATA #IMPLIED
+    width           CDATA #IMPLIED
+>
+
+<!-- Toplevel Window Commands: parent.winfo_toplevel().title(node.text) -->
+<!ELEMENT Title (#PCDATA)>
+
+<!-- parent.winfo_toplevel().geometry(node.text) -->
+<!ELEMENT Geometry (#PCDATA)>
+
+<!-- ===================================================================== -->

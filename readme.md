@@ -106,6 +106,9 @@ widget_builder = TMKLWidgetBuilder()
 
 ### Example Simple Calculator XML
 ```xml
+<!-- Optional: for XML validation, you may use tkml's custom DTD -->
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Frame SYSTEM "tkml.dtd">
 <!-->Save this file as "calculator.xml"<-->
 <Frame layout="V">
     <Geometry>210x250</Geometry>
